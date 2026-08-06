@@ -1,30 +1,42 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata } from "next"
+import { Bodoni_Moda, Inter, Inter_Tight } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-inter",
 })
+
+const interTight = Inter_Tight({
+  subsets: ["latin", "latin-ext"],
+  weight: ["500"],
+  variable: "--font-inter-tight",
+})
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "600"],
+  variable: "--font-bodoni",
+})
+
+export const metadata: Metadata = {
+  title: "Nuterra Group — Peste 200 de hectare de teren fertil",
+  description:
+    "Nuterra Group lucrează 200 de acri în Moldova. Cultivăm nuci și piersici plate — două culturi care cer lucruri complet diferite de la noi.",
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
     <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      lang="ro"
+      className={`${inter.variable} ${interTight.variable} ${bodoni.variable}`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body className="antialiased">{children}</body>
     </html>
   )
 }
