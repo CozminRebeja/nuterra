@@ -24,7 +24,7 @@ Two crops that demand opposite things: walnuts, which need years, and flat peach
 - Named products on this page: Nucă Chandler, Nucă Pescianski, Piersică plată.
 - Broader stated activity: industrial orchards and walnut cultivation — peaches, plums, almonds, walnuts, apples and grapes.
 - Active in agro-industry since 2012.
-- Language: Romanian only. The Figma has no language switcher.
+- Languages: RO (the Figma copy, verbatim), plus RU and EN translations. Switched client-side in the footer; `<html lang>` follows.
 
 ## Brand Commitments
 
@@ -47,7 +47,7 @@ Absent — must not be fabricated: yields, certifications, customers, export mar
 ## Open
 
 - `Nucă Pescianski`'s description in the Figma is a note from the designer asking for the real reason the variety was chosen. It ships verbatim and needs replacing.
-- The page is Romanian only. An earlier iteration of this project carried RO/RU/EN; that was dropped to match the Figma 1:1.
+- The `<title>` and meta description stay Romanian: the language switch is client-side, so it cannot change server-rendered metadata. Localised metadata would need per-locale routes.
 
 ## Accessibility & Inclusion
 

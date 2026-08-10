@@ -5,6 +5,8 @@
   --color-paper: #f0ede9;
   --color-ink: #1f1915;
   --color-card: #fcfaf5;
+  /* The statement band; its watermark is #202711 against it. */
+  --color-moss: #2b3615;
   --color-veil: rgb(31 25 21 / 0.32);
 
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;

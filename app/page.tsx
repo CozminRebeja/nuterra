@@ -1,11 +1,17 @@
+"use client"
+
 import Image from "next/image"
 
+import { LangSwitch, useLang } from "@/components/lang"
 import { Motion } from "@/components/motion"
 import { Wordmark } from "@/components/wordmark"
-import { ABOUT, CONTACT, HERO, PRODUCTS, STATEMENT } from "@/lib/site"
+import { EMAIL } from "@/lib/site"
 
 const HEADING =
   "font-display text-[clamp(2rem,5vw,4rem)] leading-[1.2] tracking-[-0.01em]"
+
+const FOOT_TEXT =
+  "text-base leading-7 font-medium tracking-[-0.025em] text-white"
 
 /**
  * Content column. Backgrounds and photography stay full-bleed; everything a
@@ -14,15 +20,25 @@ const HEADING =
  */
 const SHELL = "mx-auto w-full max-w-7xl"
 
+/** Contact call-to-action, on dark ground in both places it appears. */
+const CTA =
+  "inline-flex items-center rounded-full bg-white px-6 py-3 text-base font-medium tracking-[-0.025em] text-ink transition-colors hover:bg-paper"
+
 export default function Page() {
+  const { lang, t } = useLang()
+
   return (
     <>
-      <Motion />
+      {/* Remounting on language change lets ScrollTrigger re-measure the new copy. */}
+      <Motion key={lang} />
 
       <header className="absolute inset-x-0 top-0 z-10 gutter py-4">
-        <div className={SHELL}>
+        <div className={`${SHELL} flex items-center justify-between gap-4`}>
           <a href="#top" aria-label="Nuterra Group">
-            <Wordmark />
+            <Wordmark mark />
+          </a>
+          <a href="#contact" className={CTA}>
+            {t.contact}
           </a>
         </div>
       </header>
@@ -53,27 +69,39 @@ export default function Page() {
               className="text-[clamp(1rem,2vw,1.5rem)] leading-[1.2] font-medium text-white"
               data-anim="hero-eyebrow"
             >
-              {HERO.eyebrow}
+              {t.hero.eyebrow}
             </p>
             <h1
               className="font-display text-[clamp(2.75rem,8vw,6rem)] leading-none tracking-[-0.01em] text-white"
               data-anim="hero-title"
             >
-              {HERO.title[0]}
+              {t.hero.title[0]}
               <br />
-              {HERO.title[1]}
+              {t.hero.title[1]}
             </h1>
+            <a href="#contact" className={`${CTA} mt-2`} data-anim="hero-cta">
+              {t.contact}
+            </a>
           </div>
         </section>
 
         {/* ── The statement. Words are pulled to full white by the scroll. ── */}
-        <section className="bg-ink gutter section-y">
-          <div className={SHELL}>
+        <section className="relative overflow-hidden bg-moss gutter section-y">
+          {/* Oversized mark bleeding off the right edge, as in the Figma. */}
+          {/* Plain <img>: next/image refuses SVG without dangerouslyAllowSVG. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/img/watermark.svg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-1/2 h-full w-auto"
+          />
+          <div className={`${SHELL} relative`}>
             <p
               className="max-w-[64rem] font-display text-[clamp(1.75rem,4.4vw,4rem)] leading-[1.2] tracking-[-0.01em] text-white"
               data-anim="statement"
             >
-              {STATEMENT.split(" ").map((w, i) => (
+              {t.statement.split(" ").map((w, i) => (
                 <span key={`${w}-${i}`} className="word">
                   {w}{" "}
                 </span>
@@ -86,13 +114,13 @@ export default function Page() {
         <section className="gutter section-y">
           <div className={`${SHELL} flex flex-col gap-12`}>
             <h2 className={`max-w-[64rem] ${HEADING}`} data-anim="heading">
-              Produse
+              {t.productsHeading}
             </h2>
 
             <div className="grid gap-4 md:grid-cols-[437fr_389fr_389fr] md:items-start">
-              {PRODUCTS.map((p, i) => (
+              {t.products.map((p, i) => (
                 <div
-                  key={p.name}
+                  key={p.image}
                   className={i === 1 ? "md:pt-16" : i === 2 ? "md:pt-32" : ""}
                 >
                   <article
@@ -131,14 +159,14 @@ export default function Page() {
         <section className="gutter section-y">
           <div className={`${SHELL} flex flex-col gap-12`}>
             <h2 className={`max-w-[64rem] ${HEADING}`} data-anim="heading">
-              Despre Noi
+              {t.aboutHeading}
             </h2>
 
             <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
               <div className="relative h-[18rem] w-full overflow-hidden rounded-3xl sm:h-[24rem] lg:h-[600px] lg:w-[891px] lg:shrink lg:grow-0 lg:basis-[891px]">
                 <Image
                   src="/img/despre-noi.webp"
-                  alt="Vedere aeriană a utilajelor la lucru pe terenurile Nuterra Group"
+                  alt={t.aboutAlt}
                   fill
                   sizes="(min-width: 1024px) 891px, 100vw"
                   className="object-cover"
@@ -150,11 +178,11 @@ export default function Page() {
                 className="py-6 lg:max-w-[456px] lg:flex-1"
                 data-anim="about-text"
               >
-                {ABOUT.map((p, i) => (
+                {t.about.map((p, i) => (
                   <p
                     key={p}
                     className={`text-base leading-7 font-medium tracking-[-0.025em] ${
-                      i < ABOUT.length - 1 ? "mb-5" : ""
+                      i < t.about.length - 1 ? "mb-5" : ""
                     }`}
                   >
                     {p}
@@ -167,7 +195,7 @@ export default function Page() {
       </main>
 
       {/* ── Contact ────────────────────────────────────────────── */}
-      <footer className="relative flex h-[100dvh] min-h-[34rem] overflow-hidden gutter pb-20 md:pb-24 xl:pb-32">
+      <footer id="contact" className="relative flex h-[100dvh] min-h-[34rem] overflow-hidden gutter pb-20 md:pb-24 xl:pb-32">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 origin-[54%_100%] scale-[1.32]">
             <Image
@@ -186,26 +214,25 @@ export default function Page() {
           className={`${SHELL} relative flex flex-col items-start justify-end gap-12 md:gap-16 xl:gap-24`}
         >
           <a
-            href={`mailto:${CONTACT.email}`}
+            href={`mailto:${EMAIL}`}
             className="font-display text-[clamp(2rem,8vw,6rem)] leading-none tracking-[-0.01em] text-white underline [text-underline-position:from-font]"
             data-anim="email"
           >
-            {CONTACT.email}
+            {EMAIL}
           </a>
 
           <div className="flex w-full flex-col gap-8">
             <div className="flex w-full flex-col gap-8 md:flex-row md:gap-24">
               <div className="flex flex-1 flex-col gap-4">
                 <Wordmark />
-                <p className="text-base leading-7 font-medium tracking-[-0.025em] text-white">
-                  {CONTACT.address}
-                </p>
+                <p className={FOOT_TEXT}>{t.address}</p>
               </div>
-              <div className="hidden flex-1 md:block" />
+              {/* The Figma leaves this column empty; the language switch takes it. */}
+              <div className="flex flex-1 items-start">
+                <LangSwitch />
+              </div>
             </div>
-            <p className="text-base leading-7 font-medium tracking-[-0.025em] text-white">
-              {CONTACT.rights}
-            </p>
+            <p className={FOOT_TEXT}>{t.rights}</p>
           </div>
         </div>
       </footer>

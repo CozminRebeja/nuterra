@@ -59,6 +59,6 @@ Every animation is an enhancement over the authored CSS: each element's final st
 ## Not in the Figma
 
 - No navigation links. The header is the wordmark alone, exactly as the file has it.
-- No language switcher, and no RU/EN copy. The file is Romanian only.
+- The file is Romanian only and has no language switcher. One was added on request: RO/RU/EN, in the footer's otherwise-empty right column (the file's node 1:3819). RU and EN copy is translated, not from the file. Inter and Inter Tight load the `cyrillic` subset for it; Bodoni Moda stays Latin-only since the wordmark never translates.
 - `Nucă Pescianski`'s description is the designer's note to the client ("Soi ales deliberat. trimiteți-mi motivul, îl scriu corect."), transcribed verbatim. It is placeholder copy and should be replaced.
 - The 64px `veil` square at the top of each card is in the file with no content in it.
