@@ -1,6 +1,10 @@
 # Design
 
-Source of truth: the Figma file `TtBnuEuMjcFaJfOOmqUWLM`, node `1:2` ("Landing"), a 1440 × 4685 desktop frame. This document records what was built from it and the decisions the file did not answer.
+Source of truth: the Figma file `TtBnuEuMjcFaJfOOmqUWLM`, node `1:2` ("Landing"), a 1440-wide desktop frame. This document records what was built from it and the decisions the file did not answer.
+
+## Sections
+
+Header (overlaid), hero, stats band, statement, Produse, Despre Noi, Galerie, Contacte, and a closing section that doubles as the footer.
 
 ## Tokens
 
@@ -9,56 +13,75 @@ Straight from the Figma, defined in `app/globals.css`:
 | Token | Value | Used for |
 | --- | --- | --- |
 | `paper` | `#f0ede9` | page ground |
-| `ink` | `#1f1915` | text on paper, statement section ground |
+| `ink` | `#1f1915` | text on paper |
 | `card` | `#fcfaf5` | product card base under the photo |
-| `veil` | `rgb(31 25 21 / 0.32)` | hero scrim, the 64px square on each card |
+| `moss` | `#2b3615` | statement band, the CTA's icon disc |
+| `bark` | `#202711` | stats band, certification marks, footer scrim |
+| `muted` | `#5a5450` | contact detail lines |
+| `veil` | `rgb(31 25 21 / 0.32)` | hero scrim |
+
+White-on-dark body copy is `text-white/72`, the file's `rgba(255,255,255,0.72)`; on paper it is `text-ink/72`.
 
 ## Type
 
-- **Inter Tight Medium** — every heading: hero 96px, section 64px, card 40px, email 96px. Tracking is `-0.01em`, which is exactly the file's `-0.96px / -0.64px / -0.4px` at those sizes.
-- **Inter** — body: hero eyebrow 24px medium, card body 20px regular / 28px leading, everything else 16px medium / 28px leading.
-- **Bodoni Moda** — the `NuterraGroup` wordmark only, at 34.286px / 32px leading, "Nuterra" semibold + "Group" regular. The file specifies *Editor's Note*, which is licensed; Bodoni Moda is the closest obtainable match. Swap `--font-mark` if the real face is bought.
+- **Bricolage Grotesque** — every display and heading. Hero and closing display 80px semibold at `-3.2px`; section headings 64px semibold at `-1.28px`; card, contact-role and stat-unit 40px medium. The wordmark is 32px semibold beside the leaf.
+- **Inter** — all body copy: 20px for hero, stats and card bodies; 16px medium at 28px leading for contact and footer lines.
 
-Fixed px tracking (`-0.4px`) is kept literal on the card text block and the 16px copy, because at those sizes it is not the same as `-0.01em`.
+Bricolage has no Cyrillic, so Inter Tight (500/600) stays loaded behind it in `--font-display` and catches those glyphs in RU.
 
 ## Layout
 
 The Figma is a fixed 1440 frame; the responsive behaviour below is ours.
 
 - **Gutter** (`.gutter`): 96px at ≥1280, 48px at ≥768, 24px below. The file's value is 96px.
-- **Section padding** (`.section-y`): 128px at ≥1280, 96px at ≥768, 80px below.
-- **Hero / contact**: `100dvh`, floor 34rem. The Figma's fixed 900px was dropped so the viewport height actually governs.
-- **Product row**: the three cards are *not* equal thirds. The file gives 437.33 / 389.33 / 389.33 across a 1248 row, so the grid is `md:grid-cols-[437fr_389fr_389fr]` with a 16px gap. Cards 2 and 3 are stepped down by 64px and 128px. Below `md` they stack full width.
-- **Despre Noi**: image 891px fixed, text column takes the remaining 325px (capped at 456px). Stacks below `lg`.
-- Card radius 16px, about-image radius 24px.
+- **Section padding** (`.section-y`): 128px at ≥1280, 96px at ≥768, 80px below. The stats and statement bands are tighter (64px in the file).
+- **Hero / closing section**: `100dvh`, floor 34rem. The Figma's fixed 900px was dropped so the viewport height governs.
 - **Content column**: everything readable sits in `mx-auto w-full max-w-7xl`; backgrounds and photography stay full-bleed. At 1440 the gutter still decides the width (1248px, the file's value), so the cap only binds past ~1472.
+- **Stats**: four equal columns with hairline dividers at `md`, two-up below.
+- **Produse**: three equal cards, 600px tall, stepped down by 64px and 128px. Stack full width below `md`.
+- **Despre Noi / Contacte**: image (or map) 891px fixed, text column takes the rest, capped at 456px / 325px. Stack below `lg`.
+- **Galerie**: the file lays out three ragged columns of mixed-aspect tiles. Built as CSS `columns` so the rhythm falls out of the flow rather than from hand-assigning each photo to a column.
 
-## Hero video
+## Icons
 
-The hero is not the Figma still. It runs `public/video/hero.mp4` — Pexels clip 9062577, aerial farmland, free for commercial use with no attribution required. Downloaded at 1920/30fps/21MB and re-encoded to 1600px, CRF 30, no audio, faststart, `+movflags` for streaming: 4.8MB. `public/img/hero-poster.webp` is frame 4s and carries the first paint, any no-video case, and reduced motion. Autoplays muted, looped, inline; paused on the poster under `prefers-reduced-motion`.
+The file uses Untitled UI (`phone-call-01`, `user-03`, `mail-01`, `globe-01`, `hash-01`, `marker-pin-01`). These are drawn with the already-installed `lucide-react` equivalents rather than committing six more SVGs; the glyphs match one-for-one at 16px.
 
 ## Photography
 
-Five assets exported from the file and committed to `public/img` as WebP. The card and about images are placed with plain `object-cover`.
+- **Hero** is not the Figma still. It runs `public/video/hero.mp4` — Pexels clip 9062577, aerial farmland, free for commercial use with no attribution required, re-encoded to 1600px / CRF 30 / no audio / faststart: 4.8MB. `hero-poster.webp` carries the first paint, any no-video case, and reduced motion.
+- **Product, about and closing images** are the file's exports as WebP. The Figma export for the about photo, the flat-peach card and the closing photo comes back blank, so those three keep the stills exported in the previous pass.
+- **Galerie** is the client's own photos from `~/Downloads` (`IMG_4864/4873/4874/4877/5241/5358/9684/9687/9689`), resized to 1400px and encoded at q80.
 
-The contact image is the one place a still is not 1:1: the Figma export returned corrupt transform values for both (`h-[-6407411876.84%]`, `left-[532368514.55%]`), so its crop was matched by eye against the rendered frame and is set with a scale plus transform-origin on a wrapper. Re-export the node and replace those values if the exact crop matters. The hero's Figma still is gone entirely, replaced by the video.
+  All of them are portrait phone shots carrying EXIF orientation 6, and **WebP does not carry that tag** — `cwebp` silently writes the unrotated buffer. The rotation is baked into the pixels at conversion time. `sips -g orientation` does not report it; the tag was read out of the JPEG's APP1 segment directly.
 
-The contact section's scrim is the file's radial gradient converted to CSS: `radial-gradient(201% 100% at 50% 100%, #1f1915 35%, rgb(31 25 21/0.32) 100%)`.
+  Next 16 caches optimised images under `.next/dev/cache/images` (not `.next/cache`). Clear that after re-exporting an image or the dev server keeps serving the old one.
+
+## Certifications
+
+ISO 22000, HACCP and EU Organic, drawn as CSS masks over `bg-bark` — the file tints all three to the same dark green rather than showing them in their brand colours.
 
 ## Motion
 
-GSAP + ScrollTrigger, all of it in `components/motion.tsx`, attached by `data-anim` attributes so the page itself stays a server component.
+GSAP + ScrollTrigger, all of it in `components/motion.tsx`, attached by `data-anim` attributes.
 
 Every animation is an enhancement over the authored CSS: each element's final state is what the markup renders, and GSAP only sets a "from" once it has taken over. Inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`, so a reduced-motion visitor gets the static page with nothing registered; a separate `reduce` branch pauses the hero video on its poster.
 
-- **Statement reveal** — the requested one. The paragraph is rendered as one `<span class="word">` per word at full white; GSAP dims them to 50% and scrubs them back to 100% left-to-right across the section, `start: top 78%`, `end: bottom 55%`.
-- Hero: the footage settles from a 1.08 scale, eyebrow and headline rise, then it drifts at 12% of scroll speed.
-- Section headings and about paragraphs rise on enter; product cards rise with a 0.12s stagger.
-- About image: slow scale-and-drift across its own scroll range. Contact photo: 10% counter-drift.
+- Hero: footage settles from 1.08, badge/headline/CTA rise, then the footage drifts at 12% of scroll speed.
+- Stats count up from zero on enter (`100+` keeps its suffix).
+- **Statement reveal** — the first paragraph is one `<span class="word">` per word, dimmed to 50% and scrubbed back to full white left-to-right across the section.
+- Section headings, product cards, about paragraphs and gallery tiles rise on enter.
+- Closing photo counter-drifts 10%; its wrapper is bled 8% past the top and bottom so the drift never uncovers an edge.
 
 ## Not in the Figma
 
-- No navigation links. The header is the wordmark alone, exactly as the file has it.
-- The file is Romanian only and has no language switcher. One was added on request: RO/RU/EN, in the footer's otherwise-empty right column (the file's node 1:3819). RU and EN copy is translated, not from the file. Inter and Inter Tight load the `cyrillic` subset for it; Bodoni Moda stays Latin-only since the wordmark never translates.
-- `Nucă Pescianski`'s description is the designer's note to the client ("Soi ales deliberat. trimiteți-mi motivul, îl scriu corect."), transcribed verbatim. It is placeholder copy and should be replaced.
-- The 64px `veil` square at the top of each card is in the file with no content in it.
+- No navigation links. The header is the wordmark, the language control and the contact pill, exactly as the file has it.
+- The file is Romanian only. RO/RU/EN was added on request; the file draws the control as a bare globe pill, so it is a native `<select>` laid transparently over that pill. RU and EN copy is translated, not from the file.
+- Below `sm` the header pill drops its label and stands on the icon disc alone — the file has no mobile frame.
+- Privacy and Terms link to `#`; there are no such pages yet.
+
+## Placeholder copy, to replace
+
+- **Contact names.** The file literally says "Administrator Nume" and "Director Executiv Nume".
+- The file's admin address reads `administator@nuterra.com`; corrected to `administrator@nuterra.com`.
+- The hero sub-line is English in the Romanian frame ("The company Nuterra Group is a group of companies…"); the Romanian was written to match.
+- The statement's second paragraph carries a magenta `???` marker in the file — a note to the client, dropped here.

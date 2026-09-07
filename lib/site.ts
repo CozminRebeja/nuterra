@@ -3,169 +3,317 @@ export type Lang = (typeof LANGS)[number]
 
 export const LANG_LABEL: Record<Lang, string> = { ro: "RO", ru: "RU", en: "EN" }
 
-type Product = {
-  name: string
-  body: string
-  image: string
-  alt: string
-}
+type Product = { name: string; body: string; image: string; alt: string }
+type Stat = { value: string; unit?: string; label: string }
+/** One contact column: a role, a person, a phone and a mailbox. */
+type Contact = { role: string; name: string; phone: string; email: string }
 
 type Dict = {
   langName: string
-  hero: { eyebrow: string; title: [string, string] }
+  hero: { badge: string; title: [string, string]; body: string }
+  stats: [Stat, Stat, Stat, Stat]
+  statementHeading: string
   statement: string
+  statementMore: string
   productsHeading: string
   products: [Product, Product, Product]
   aboutHeading: string
-  about: [string, string, string]
+  about: [string, string]
   aboutAlt: string
-  contact: string
+  galleryHeading: string
+  galleryAlt: string
+  contactsHeading: string
+  mapAlt: string
+  officeRole: string
   address: string
+  contacts: [Contact, Contact]
+  cta: string
+  outro: { title: [string, string]; body: string }
+  idno: string
+  footAddress: string
   rights: string
+  privacy: string
+  terms: string
   metaTitle: string
   metaDescription: string
 }
 
-/** Product photography is the same in every language; only the words change. */
+/** Photography is the same in every language; only the words change. */
 const IMG = [
   "/img/nuca-chandler.webp",
   "/img/nuca-pescianski.webp",
   "/img/piersica-plata.webp",
 ] as const
 
-/** Romanian is the Figma copy, transcribed verbatim. */
+const PHONE_OFFICE = "+373 68 11 13 13"
+const PHONE_DIRECTOR = "+373 76 72 77 77"
+
+/** Romanian is the Figma copy, transcribed from the file. */
 const ro: Dict = {
   langName: "Limba",
   hero: {
-    eyebrow: "Localizat pe teritoriul Republicii Moldova",
-    title: ["Peste 200 de hectare", "de teren fertil"],
+    badge: "Localizat in sud-vestul Republicii Moldova",
+    title: ["Peste 100 de hectare.", "Trei culturi. Un singur standard."],
+    body: "Nuterra Group este un grup de companii cu activitate agro-industrială din 2012.",
   },
+  stats: [
+    { value: "3", label: "culturi" },
+    { value: "100+", label: "hectare de livadă" },
+    { value: "67", unit: "tone", label: "volum anual" },
+    { value: "69", label: "angajați în toată țara" },
+  ],
+  statementHeading: "Specializare, nu asortiment",
   statement:
-    "Nuterra Group lucrează 200 de acri în Moldova. Cultivăm nuci și piersici plate două culturi care cer lucruri complet diferite de la noi. Nucul cere ani. Piersica plată cere să fii acolo în ziua potrivită. Ne-am construit ferma în jurul acestei diferențe.",
+    "Nuterra Group prelucrează pământ moldovenesc din 2012. Plantăm, recoltăm și ambalăm trei culturi — nucă Chandler, nucă Pescianski și piersică plată — pentru că, și dacă comandă un palet, și dacă comandă patruzeci, clientul trebuie să deschidă aceeași cutie.",
+  statementMore:
+    "Livezile sunt plantate după scheme moderne și funcționează pe irigare prin picurare. Tot ce recoltăm trece prin liniile noastre de sortare, calibrare și ambalare înainte să părăsească țara. Nimic nu este dat în subantrepriză, deci nimic nu se pierde între pom și palet.",
   productsHeading: "Produse",
   products: [
     {
       name: "Nucă Chandler",
-      body: "Soiul după care se măsoară restul lumii. Miez deschis, înfrunzire târzie.",
+      body: "Etalonul pieței internaționale. Miez deschis la culoare și uniform, coajă subțire care se sparge curat.",
       image: IMG[0],
       alt: "Nucă Chandler în coajă verde, pe ramură",
     },
     {
       name: "Nucă Pescianski",
-      body: "Soi ales deliberat. trimiteți-mi motivul, îl scriu corect.",
+      body: "Soi regional cu coajă foarte subțire și randament ridicat de miez. Gust mai dulce decât al soiurilor internaționale.",
       image: IMG[1],
       alt: "Nucă Pescianski coaptă, cu coaja crăpată",
     },
     {
       name: "Piersică plată",
-      body: "Mai dulce și mai puțin acidă decât cea rotundă. Culeasă manual, la copt.",
+      body: "Aciditate mică, zahăr mult, sâmbure mic. Sezon scurt, manipulare atentă, raft premium.",
       image: IMG[2],
       alt: "Piersici plate coapte pe ramură",
     },
   ],
   aboutHeading: "Despre Noi",
   about: [
-    "Principalele activități Nuterra Group sunt grădinile industriale și cultura de nuc.",
-    "Compania este specializată în cultivarea piersicilor, prunelor, migdalelor, nucilor, merelor și a strugurilor.",
-    "La fondarea sa, activele companiei au devenit mai mult de 200 de hectare de teren fertil, aflat în Moldova.",
+    "Livezile, recolta și capacitățile de procesare sunt ale noastre. Asta contează mai mult decât pare. Când sortarea, calibrarea și ambalarea stau în aceeași companie care a tăiat pomii, o problemă de calitate se depistează într-o după-amiază, nu într-un sezon.",
+    "Procesatori de miez, importatori de retail, angrosiști și producători de cofetărie — în principal din UE, Turcia și Orientul Mijlociu. Lucrăm la fel de bine pe contracte anuale repetate și pe containere singulare.",
   ],
-  aboutAlt: "Vedere aeriană a utilajelor la lucru pe terenurile Nuterra Group",
-  contact: "Contactează-ne",
-  address: "str. Mateevici 31, Chisinau, Moldova",
-  rights: "© 2012 NuterraGroup",
-  metaTitle: "Nuterra Group — Peste 200 de hectare de teren fertil",
+  aboutAlt: "Culegători la lucru în livada de piersici",
+  galleryHeading: "Galerie",
+  galleryAlt: "Livezile și recolta Nuterra Group",
+  contactsHeading: "Contacte",
+  mapAlt: "Harta sediului Nuterra Group, Cărpineni, Hîncești",
+  officeRole: "Oficiu",
+  address: "str. Ştefan-Vodă 127, Hîncești, Cărpineni",
+  contacts: [
+    {
+      role: "Administrator",
+      name: "Administrator Nume",
+      phone: PHONE_OFFICE,
+      email: "administrator@nuterra.com",
+    },
+    {
+      role: "Director Executiv",
+      name: "Director Executiv Nume",
+      phone: PHONE_DIRECTOR,
+      email: "director@nuterra.com",
+    },
+  ],
+  cta: "Contactează-ne",
+  outro: {
+    title: ["Spuneți-ne ce", "vă trebuie și când."],
+    body: "Trimiteți cultura, categoria, volumul și fereastra de livrare. Revenim cu preț, termen și mostră.",
+  },
+  idno: "IDNO 1015600034563",
+  footAddress: "str. Ştefan-Vodă 127, Hîncești, Cărpineni, MD-3420",
+  rights: "2026 © S.R.L. Nuterra",
+  privacy: "Confidențialitate",
+  terms: "Termeni și condiții",
+  metaTitle: "Nuterra Group — Trei culturi. Un singur standard.",
   metaDescription:
-    "Nuterra Group lucrează 200 de acri în Moldova. Cultivăm nuci și piersici plate — două culturi care cer lucruri complet diferite de la noi.",
+    "Peste 100 de hectare de livadă în sud-vestul Republicii Moldova. Nucă Chandler, nucă Pescianski și piersică plată, sortate și ambalate în casă.",
 }
 
 const ru: Dict = {
   langName: "Язык",
   hero: {
-    eyebrow: "Расположено на территории Республики Молдова",
-    title: ["Более 200 гектаров", "плодородной земли"],
+    badge: "Юго-запад Республики Молдова",
+    title: ["Более 100 гектаров.", "Три культуры. Один стандарт."],
+    body: "Nuterra Group — группа компаний, работающая в агропромышленной сфере с 2012 года.",
   },
+  stats: [
+    { value: "3", label: "культуры" },
+    { value: "100+", label: "гектаров сада" },
+    { value: "67", unit: "тонн", label: "годовой объём" },
+    { value: "69", label: "сотрудников по стране" },
+  ],
+  statementHeading: "Специализация, а не ассортимент",
   statement:
-    "Nuterra Group обрабатывает 200 акров в Молдове. Мы выращиваем орех и инжирный персик — две культуры, которые требуют от нас совершенно разного. Ореху нужны годы. Инжирному персику нужно, чтобы вы оказались рядом в нужный день. Мы построили хозяйство вокруг этой разницы.",
+    "Nuterra Group обрабатывает молдавскую землю с 2012 года. Мы сажаем, убираем и упаковываем три культуры — орех Чандлер, орех Песчанский и инжирный персик — потому что и на одном паллете, и на сорока клиент должен открыть одну и ту же коробку.",
+  statementMore:
+    "Сады заложены по современным схемам и работают на капельном орошении. Всё собранное проходит через наши линии сортировки, калибровки и упаковки, прежде чем покинуть страну. Ничего не отдаётся на подряд, поэтому ничего не теряется между деревом и паллетой.",
   productsHeading: "Продукция",
   products: [
     {
       name: "Орех Чандлер",
-      body: "Сорт, по которому меряют весь остальной мир. Светлое ядро, позднее распускание.",
+      body: "Эталон международного рынка. Светлое и однородное ядро, тонкая скорлупа, которая колется чисто.",
       image: IMG[0],
       alt: "Орех Чандлер в зелёной кожуре, на ветке",
     },
     {
       name: "Орех Песчанский",
-      body: "Сорт выбран осознанно. пришлите мне причину, я напишу её правильно.",
+      body: "Региональный сорт с очень тонкой скорлупой и высоким выходом ядра. Слаще международных сортов.",
       image: IMG[1],
       alt: "Спелый орех Песчанский с раскрывшейся кожурой",
     },
     {
       name: "Инжирный персик",
-      body: "Слаще и менее кислый, чем круглый. Собирается вручную, в спелости.",
+      body: "Низкая кислотность, много сахара, маленькая косточка. Короткий сезон, бережная обработка, премиальная полка.",
       image: IMG[2],
       alt: "Спелые инжирные персики на ветке",
     },
   ],
   aboutHeading: "О нас",
   about: [
-    "Основные направления деятельности Nuterra Group — промышленные сады и культура ореха.",
-    "Компания специализируется на выращивании персиков, слив, миндаля, орехов, яблок и винограда.",
-    "При основании активами компании стали более 200 гектаров плодородной земли в Молдове.",
+    "Сады, урожай и мощности переработки — наши. Это значит больше, чем кажется. Когда сортировка, калибровка и упаковка находятся в той же компании, что сажала деревья, проблема качества обнаруживается за полдня, а не за сезон.",
+    "Переработчики ядра, розничные импортёры, оптовики и кондитерские производства — в основном из ЕС, Турции и Ближнего Востока. Мы одинаково хорошо работаем и по годовым контрактам, и по разовым контейнерам.",
   ],
-  aboutAlt: "Вид с воздуха на технику в работе на полях Nuterra Group",
-  contact: "Свяжитесь с нами",
-  address: "ул. Матеевич 31, Кишинёв, Молдова",
-  rights: "© 2012 NuterraGroup",
-  metaTitle: "Nuterra Group — Более 200 гектаров плодородной земли",
+  aboutAlt: "Сборщики за работой в персиковом саду",
+  galleryHeading: "Галерея",
+  galleryAlt: "Сады и урожай Nuterra Group",
+  contactsHeading: "Контакты",
+  mapAlt: "Карта офиса Nuterra Group, Кэрпинень, Хынчешть",
+  officeRole: "Офис",
+  address: "ул. Штефан-Водэ 127, Хынчешть, Кэрпинень",
+  contacts: [
+    {
+      role: "Администратор",
+      name: "Имя администратора",
+      phone: PHONE_OFFICE,
+      email: "administrator@nuterra.com",
+    },
+    {
+      role: "Исполнительный директор",
+      name: "Имя директора",
+      phone: PHONE_DIRECTOR,
+      email: "director@nuterra.com",
+    },
+  ],
+  cta: "Свяжитесь с нами",
+  outro: {
+    title: ["Скажите, что вам", "нужно и когда."],
+    body: "Пришлите культуру, категорию, объём и окно поставки. Вернёмся с ценой, сроком и образцом.",
+  },
+  idno: "IDNO 1015600034563",
+  footAddress: "ул. Штефан-Водэ 127, Хынчешть, Кэрпинень, MD-3420",
+  rights: "2026 © S.R.L. Nuterra",
+  privacy: "Конфиденциальность",
+  terms: "Условия использования",
+  metaTitle: "Nuterra Group — Три культуры. Один стандарт.",
   metaDescription:
-    "Nuterra Group обрабатывает 200 акров в Молдове. Мы выращиваем орех и инжирный персик — две культуры, которые требуют совершенно разного.",
+    "Более 100 гектаров сада на юго-западе Молдовы. Орех Чандлер, орех Песчанский и инжирный персик, отсортированные и упакованные внутри компании.",
 }
 
 const en: Dict = {
   langName: "Language",
   hero: {
-    eyebrow: "Located in the Republic of Moldova",
-    title: ["Over 200 hectares", "of fertile land"],
+    badge: "Located in south-west Republic of Moldova",
+    title: ["Over 100 hectares.", "Three crops. One standard."],
+    body: "Nuterra Group is a group of companies engaged in agro-industrial activities since 2012.",
   },
+  stats: [
+    { value: "3", label: "crops" },
+    { value: "100+", label: "hectares of orchard" },
+    { value: "67", unit: "tonnes", label: "annual volume" },
+    { value: "69", label: "employees nationwide" },
+  ],
+  statementHeading: "Specialisation, not assortment",
   statement:
-    "Nuterra Group works 200 acres in Moldova. We grow walnuts and flat peaches two crops that ask completely different things of us. The walnut asks for years. The flat peach asks you to be there on the right day. We built the farm around that difference.",
+    "Nuterra Group has worked Moldovan land since 2012. We plant, harvest and pack three crops — Chandler walnut, Pescianski walnut and flat peach — because whether the order is one pallet or forty, the customer has to open the same box.",
+  statementMore:
+    "The orchards are planted to modern schemes and run on drip irrigation. Everything we harvest passes through our own sorting, grading and packing lines before it leaves the country. Nothing is subcontracted, so nothing is lost between tree and pallet.",
   productsHeading: "Products",
   products: [
     {
       name: "Chandler Walnut",
-      body: "The variety the rest of the world is measured against. Light kernel, late leafing.",
+      body: "The international benchmark. Light, even kernel and a thin shell that cracks clean.",
       image: IMG[0],
       alt: "Chandler walnut in its green husk, on the branch",
     },
     {
       name: "Pescianski Walnut",
-      body: "Chosen deliberately. send me the reason and I'll write it properly.",
+      body: "A regional variety with a very thin shell and a high kernel yield. Sweeter than the international varieties.",
       image: IMG[1],
       alt: "A ripe Pescianski walnut, husk split open",
     },
     {
       name: "Flat peach",
-      body: "Sweeter and less acidic than the round kind. Hand-picked, at ripeness.",
+      body: "Low acidity, high sugar, small stone. Short season, careful handling, premium shelf.",
       image: IMG[2],
       alt: "Ripe flat peaches on the branch",
     },
   ],
   aboutHeading: "About Us",
   about: [
-    "Nuterra Group's main activities are industrial orchards and walnut cultivation.",
-    "The company specialises in growing peaches, plums, almonds, walnuts, apples and grapes.",
-    "At its founding, the company's assets became more than 200 hectares of fertile land in Moldova.",
+    "The orchards, the harvest and the processing capacity are ours. That matters more than it sounds. When sorting, grading and packing sit inside the same company that pruned the trees, a quality problem shows up in an afternoon rather than in a season.",
+    "Kernel processors, retail importers, wholesalers and confectionery manufacturers — mainly from the EU, Turkey and the Middle East. We work equally well on repeat annual contracts and on single containers.",
   ],
-  aboutAlt: "Aerial view of machinery working Nuterra Group's fields",
-  contact: "Contact us",
-  address: "31 Mateevici St, Chisinau, Moldova",
-  rights: "© 2012 NuterraGroup",
-  metaTitle: "Nuterra Group — Over 200 hectares of fertile land",
+  aboutAlt: "Pickers at work in the peach orchard",
+  galleryHeading: "Gallery",
+  galleryAlt: "Nuterra Group's orchards and harvest",
+  contactsHeading: "Contacts",
+  mapAlt: "Map of the Nuterra Group office, Cărpineni, Hîncești",
+  officeRole: "Office",
+  address: "31 Ştefan-Vodă St, Hîncești, Cărpineni",
+  contacts: [
+    {
+      role: "Administrator",
+      name: "Administrator Name",
+      phone: PHONE_OFFICE,
+      email: "administrator@nuterra.com",
+    },
+    {
+      role: "Executive Director",
+      name: "Executive Director Name",
+      phone: PHONE_DIRECTOR,
+      email: "director@nuterra.com",
+    },
+  ],
+  cta: "Contact us",
+  outro: {
+    title: ["Tell us what you", "need and when."],
+    body: "Send the crop, the grade, the volume and the delivery window. We come back with a price, a lead time and a sample.",
+  },
+  idno: "IDNO 1015600034563",
+  footAddress: "127 Ştefan-Vodă St, Hîncești, Cărpineni, MD-3420",
+  rights: "2026 © S.R.L. Nuterra",
+  privacy: "Privacy",
+  terms: "Terms & Conditions",
+  metaTitle: "Nuterra Group — Three crops. One standard.",
   metaDescription:
-    "Nuterra Group works 200 acres in Moldova. We grow walnuts and flat peaches — two crops that ask completely different things of us.",
+    "Over 100 hectares of orchard in south-west Moldova. Chandler walnut, Pescianski walnut and flat peach, sorted and packed in house.",
 }
 
 export const CONTENT: Record<Lang, Dict> = { ro, ru, en }
 
-export const EMAIL = "office@nuterra.md"
+export const EMAIL = "office@nuterra.com"
+
+/**
+ * Gallery slots, in Figma's masonry order: three columns with an alternating
+ * crop so the run stays ragged. Every source is a portrait phone photo, so the
+ * aspects here are the crop, not the original. Sources are ~/Downloads
+ * originals, EXIF rotation baked in (WebP does not carry the tag).
+ */
+export const GALLERY = [
+  { src: "/img/gallery/1.webp", aspect: "3/4" },
+  { src: "/img/gallery/2.webp", aspect: "9/16" },
+  { src: "/img/gallery/3.webp", aspect: "3/4" },
+  { src: "/img/gallery/4.webp", aspect: "9/16" },
+  { src: "/img/gallery/5.webp", aspect: "3/4" },
+  { src: "/img/gallery/6.webp", aspect: "3/4" },
+  { src: "/img/gallery/7.webp", aspect: "9/16" },
+  { src: "/img/gallery/8.webp", aspect: "3/4" },
+  { src: "/img/gallery/9.webp", aspect: "9/16" },
+] as const
+
+/** Certifications shown under the About copy, tinted to the bark green. */
+export const CERTS = [
+  { src: "/img/cert/iso-22000.png", alt: "ISO 22000" },
+  { src: "/img/cert/haccp.png", alt: "HACCP Certified" },
+  { src: "/img/cert/eu-organic.svg", alt: "EU Organic" },
+] as const

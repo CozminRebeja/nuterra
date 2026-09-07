@@ -39,13 +39,37 @@ export function Motion() {
           duration: 2.4,
           ease: "expo.out",
         })
-        gsap.from(["[data-anim='hero-eyebrow']", "[data-anim='hero-title']"], {
-          y: 28,
-          opacity: 0,
-          duration: 1.1,
-          ease,
-          stagger: 0.12,
-          delay: 0.15,
+        gsap.from(
+          [
+            "[data-anim='hero-eyebrow']",
+            "[data-anim='hero-title']",
+            "[data-anim='hero-cta']",
+          ],
+          {
+            y: 28,
+            opacity: 0,
+            duration: 1.1,
+            ease,
+            stagger: 0.12,
+            delay: 0.15,
+          }
+        )
+
+        // The numbers count up once the band is on screen.
+        gsap.utils.toArray<HTMLElement>("[data-anim='stat']").forEach((el) => {
+          const target = parseInt(el.textContent ?? "", 10)
+          if (!Number.isFinite(target)) return
+          const suffix = (el.textContent ?? "").replace(/^\d+/, "")
+          const n = { v: 0 }
+          gsap.to(n, {
+            v: target,
+            duration: 1.4,
+            ease: "expo.out",
+            onUpdate: () => {
+              el.textContent = `${Math.round(n.v)}${suffix}`
+            },
+            scrollTrigger: { trigger: el, start: "top 90%" },
+          })
         })
 
         // Hero footage drifts slower than the page it sits behind.
@@ -134,6 +158,16 @@ export function Motion() {
             scrollTrigger: { trigger: aboutText, start: "top 85%" },
           })
         }
+
+        gsap.utils.toArray<HTMLElement>("[data-anim='tile']").forEach((el) => {
+          gsap.from(el, {
+            y: 48,
+            opacity: 0,
+            duration: 1,
+            ease,
+            scrollTrigger: { trigger: el, start: "top 92%" },
+          })
+        })
 
         gsap.from("[data-anim='email']", {
           y: 40,

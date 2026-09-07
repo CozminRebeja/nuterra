@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Globe } from "lucide-react"
 
 import { CONTENT, LANG_LABEL, LANGS, type Lang } from "@/lib/site"
 
@@ -27,34 +28,28 @@ export function useLang() {
 }
 
 /**
- * Footer language switch. Sized and tracked like the footer's other 16px copy,
- * so it reads as part of the contact block rather than as bolted-on chrome.
+ * Language switch. The file draws it as a bare globe pill, so the control is a
+ * native <select> laid transparently over that pill: the design stays, and the
+ * platform supplies the keyboard handling, labelling and mobile picker.
  */
 export function LangSwitch() {
   const { lang, setLang, t } = useLang()
 
   return (
-    <div
-      className="flex items-center gap-5"
-      role="group"
-      aria-label={t.langName}
-    >
-      {LANGS.map((l) => (
-        <button
-          key={l}
-          type="button"
-          lang={l}
-          onClick={() => setLang(l)}
-          aria-pressed={lang === l}
-          className={`text-base leading-7 font-medium tracking-[-0.025em] transition-colors ${
-            lang === l
-              ? "text-white underline [text-underline-position:from-font]"
-              : "text-white/50 hover:text-white"
-          }`}
-        >
-          {LANG_LABEL[l]}
-        </button>
-      ))}
-    </div>
+    <span className="relative grid size-8 place-items-center rounded-full bg-black/32 text-white backdrop-blur-sm">
+      <Globe className="size-4" aria-hidden />
+      <select
+        aria-label={t.langName}
+        value={lang}
+        onChange={(e) => setLang(e.target.value as Lang)}
+        className="absolute inset-0 cursor-pointer appearance-none bg-transparent text-transparent opacity-0"
+      >
+        {LANGS.map((l) => (
+          <option key={l} value={l}>
+            {LANG_LABEL[l]}
+          </option>
+        ))}
+      </select>
+    </span>
   )
 }

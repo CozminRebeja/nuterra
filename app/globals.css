@@ -7,12 +7,16 @@
   --color-card: #fcfaf5;
   /* The statement band; its watermark is #202711 against it. */
   --color-moss: #2b3615;
+  /* Stats band, the CTA's icon well, and the certification marks. */
+  --color-bark: #202711;
+  /* Contact detail lines, on paper. */
+  --color-muted: #5a5450;
   --color-veil: rgb(31 25 21 / 0.32);
 
-  --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-inter-tight), ui-sans-serif, system-ui,
+    sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* Stand-in for Editor's Note, which is a licensed face. */
-  --font-mark: var(--font-bodoni), Didot, "Times New Roman", serif;
 }
 
 @layer base {
